@@ -3,9 +3,10 @@
 import json, os, re, shutil, html
 import markdown
 
-SRC = "/home/ubuntu/book-src"
+SRC = os.environ.get("SITE_SRC", "/home/ubuntu/book-src")
 OUT = os.environ.get("SITE_OUT", "/home/ubuntu/heroes-portal/public")
-DATA = "/home/ubuntu/heroes-portal/data/github.json"
+HERE = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(HERE, "data", "github.json")
 REPO_URL = "https://github.com/TrojanFighter/IndieGameLegendaryHeroes"
 SESSION_URL = "https://app.devin.ai/sessions/fe81bbb5c74d43ffb7d98d011a5e301b"
 GEN_DATE = "2026-11-14"
@@ -333,14 +334,14 @@ def render_doc(repo_path, docset):
     # generated illustration for chapters / profiles
     fig = None
     mc = re.match(r"book/chapters/(\d\d)", repo_path)
-    if mc and os.path.exists(f"/home/ubuntu/heroes-portal/assets/ch-{mc.group(1)}.webp"):
+    if mc and os.path.exists(os.path.join(HERE, "assets", f"ch-{mc.group(1)}.webp")):
         fig = f"/assets/ch-{mc.group(1)}.webp"
     elif repo_path.startswith("book/profiles/"):
         stem = os.path.basename(repo_path)[:-3]
-        if os.path.exists(f"/home/ubuntu/heroes-portal/assets/pf-{stem}.webp"):
+        if os.path.exists(os.path.join(HERE, "assets", f"pf-{stem}.webp")):
             fig = f"/assets/pf-{stem}.webp"
     mlr = re.search(r"book/life-routes/.*-0*(\d+)\.md$", repo_path)
-    if not fig and mlr and os.path.exists(f"/home/ubuntu/heroes-portal/assets/lr-{int(mlr.group(1)):02d}.webp"):
+    if not fig and mlr and os.path.exists(os.path.join(HERE, "assets", f"lr-{int(mlr.group(1)):02d}.webp")):
         fig = f"/assets/lr-{int(mlr.group(1)):02d}.webp"
     if fig:
         inner = re.sub(r'</h1>', f'</h1><img class="docfig" src="{fig}" alt="">', inner, count=1)
@@ -396,9 +397,9 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     # copy generated art assets (webp only; PNG masters stay in assets/)
     os.makedirs(os.path.join(OUT, "assets"))
-    for n in os.listdir("/home/ubuntu/heroes-portal/assets"):
+    for n in os.listdir(os.path.join(HERE, "assets")):
         if n.endswith(".webp"):
-            shutil.copy(os.path.join("/home/ubuntu/heroes-portal/assets", n), os.path.join(OUT, "assets", n))
+            shutil.copy(os.path.join(HERE, "assets", n), os.path.join(OUT, "assets", n))
 
     docs = (collect("book") + collect("cases") + collect("claims") + collect("evidence")
             + collect("sister-projects") + collect("country-studies") + collect("cross-industry")
@@ -551,7 +552,7 @@ def main():
     for f in profs:
         t, teaser = meta(f)
         stem = os.path.basename(f)[:-3]
-        th = f'<img class="thumb" src="/assets/pf-{stem}.webp" alt="" loading="lazy">' if os.path.exists(f"/home/ubuntu/heroes-portal/assets/pf-{stem}.webp") else ""
+        th = f'<img class="thumb" src="/assets/pf-{stem}.webp" alt="" loading="lazy">' if os.path.exists(os.path.join(HERE, "assets", f"pf-{stem}.webp")) else ""
         cards += f'<a class="card" href="{site_path(f)}">{th}<h3>{html.escape(t)}</h3><p>{html.escape(teaser)}</p></a>'
     body = f'<section class="sect"><div class="wrap"><h2>人物传记<small>{len(profs)} 篇</small></h2><p class="lede">制作经历与职业选择：从插画师与 AAA 程序员的合伙，到上班养游戏的个人作者。</p><div class="grid2">{cards}</div></div></section>'
     write("/profiles.html", page("人物传记", body, "n_pf"))
@@ -798,13 +799,13 @@ resin.innerHTML=out;res.style.display='block';res.scrollIntoView({{behavior:'smo
     pf_items = []
     for f in profs:
         stem = os.path.basename(f)[:-3]
-        if os.path.exists(f"/home/ubuntu/heroes-portal/assets/pf-{stem}.webp"):
+        if os.path.exists(os.path.join(HERE, "assets", f"pf-{stem}.webp")):
             pf_items.append((f"pf-{stem}.webp", doc_titles.get(f, stem), site_path(f)))
     gal_groups.append(("人物题图", pf_items))
     lr_items = []
     for f in routes:
         m = re.search(r"-0*(\d+)\.md$", f)
-        if m and os.path.exists(f"/home/ubuntu/heroes-portal/assets/lr-{int(m.group(1)):02d}.webp"):
+        if m and os.path.exists(os.path.join(HERE, "assets", f"lr-{int(m.group(1)):02d}.webp")):
             lr_items.append((f"lr-{int(m.group(1)):02d}.webp", doc_titles.get(f, f), site_path(f)))
     gal_groups.append(("生命路线题图", lr_items))
     gal = ""

@@ -1,0 +1,49 @@
+name: Rebuild site
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 每周一 10:23 北京时间 (02:23 UTC)
+    - cron: '23 2 * * 1'
+
+permissions:
+  contents: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: portal
+
+      - uses: actions/checkout@v4
+        with:
+          repository: TrojanFighter/IndieGameLegendaryHeroes
+          path: booksrc
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - run: python3 -m pip install markdown
+
+      - name: Build static site
+        working-directory: portal
+        env:
+          SITE_BASE: /heroes-portal
+          SITE_OUT: ${{ github.workspace }}/dist
+          SITE_SRC: ${{ github.workspace }}/booksrc
+        run: python3 build.py
+
+      - name: Publish to gh-pages
+        working-directory: ${{ github.workspace }}/dist
+        run: |
+          git init -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          touch .nojekyll
+          git add -A
+          git commit -m "Auto rebuild $(date -u +%F\ %H:%M) UTC" --quiet
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git push -f origin gh-pages
