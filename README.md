@@ -6,5 +6,5 @@
 
 - [接手与维护](MAINTENANCE.md)
 - [公开包与本地构建](RELEASE.md)
-- [本地验收记录](qa/browser-qa-2026-12-24.md)
+- [本地验收记录](qa/browser-qa-2026-12-27.md)
 - [线上书阁](https://trojanfighter.github.io/heroes-portal/)

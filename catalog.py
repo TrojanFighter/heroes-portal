@@ -31,7 +31,7 @@ def layout(title, body, base, preview=False, home=False):
 <title>{escape(title)} · 独立游戏英雄传说</title>
 <link rel="stylesheet" href="{base}/reader.css">{script}</head><body>{badge}
 <header><a href="{base}/index.html">独立游戏英雄传说</a><span>洪荒行者　/　书阁</span></header>
-<main>{body}</main><footer>洪荒行者　·　<a href="{base}/index.html">回到书阁</a></footer></body></html>"""
+<main>{body}</main><footer><span>洪荒行者</span><a href="{base}/index.html">回到书阁</a></footer></body></html>"""
 
 
 def directory(items, base):

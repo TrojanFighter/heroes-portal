@@ -15,6 +15,8 @@ function update() {
       !words.every(w => row.textContent.toLowerCase().includes(w));
     if (!row.hidden) count++;
   }
+  // Remember the filters in this history entry so Back returns to the same list.
+  history.replaceState({kind, chosen, search: search.value}, '');
   controls.querySelector('output').textContent = count ? '找到 ' + count + ' 篇' : '没有匹配的选读，试着少选一个条件。';
 }
 tabs.forEach(tab => tab.onclick = () => {
@@ -27,5 +29,14 @@ controls.querySelector('#reset').onclick = () => {
   search.value = '';
   tabs[0].click();
 };
-update();
+function restore() {
+  const saved = history.state || {kind: '', chosen: [], search: ''};
+  tabs.forEach(t => t.setAttribute('aria-pressed', String(t.dataset.kind === saved.kind)));
+  topics.forEach(t => t.checked = saved.chosen.includes(t.value));
+  search.value = saved.search;
+  update();
+}
+restore();
+// Browsers may restore form fields on their own after this script has run.
+addEventListener('pageshow', restore);
 controls.hidden = false;

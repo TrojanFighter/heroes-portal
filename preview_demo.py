@@ -1,5 +1,7 @@
 """Fictional fixtures for local testing only."""
+import argparse
 import json
+import os
 from pathlib import Path
 from hashlib import sha256
 from build_release import build
@@ -27,5 +29,11 @@ def demo():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=Path("public/preview"), help="must not exist yet")
+    args = parser.parse_args()
+    if args.out.exists():
+        parser.error(f"{args.out} already exists; pass --out with a new directory")
+    args.out.parent.mkdir(parents=True, exist_ok=True)
     data = demo()
-    build(data, sha256(data).hexdigest(), Path("public/preview"), "", preview=True)
+    build(data, sha256(data).hexdigest(), args.out, os.getenv("SITE_BASE", ""), preview=True)

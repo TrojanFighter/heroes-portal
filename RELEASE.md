@@ -28,4 +28,4 @@ python -B build_release.py ../approved.zip --sha256 <审核时记录的摘要> -
 
 kind 可用人物、案例、书籍。旧稿无此行时归书籍。多选处境需全部符合。关键词查标题、摘要、类别与标签。人物与案例用同包 Markdown 链接互引。未加载脚本时仍能逐篇阅读。
 
-运行 python -B -m unittest test_release 验证后，先建 public 目录，再运行 python -B preview_demo.py 在全新的 public/preview 下生成离线样稿。演示文件不作发布输入。正式构建另选不存在的目录作为 --out，绝不能把含旧站清单和演示文件的 public 目录整体发布。
+运行 python -B -m unittest test_release 验证后，先建 public 目录，再运行 python -B preview_demo.py 在全新的 public/preview 下生成离线样稿，目录已存在时用 --out 另指定。浏览器回归运行 python -B qa/browser_check.py --out public/<新目录>。演示文件不作发布输入。正式构建另选不存在的目录作为 --out，绝不能把含旧站清单和演示文件的 public 目录整体发布。
