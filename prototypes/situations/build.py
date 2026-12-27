@@ -1,4 +1,4 @@
-"""Design sample: a home page and two situation pages. Every person, game and number is fictional.
+"""Design sample: a home page and three situation pages. Every person, game and number is fictional.
 
 python -B prototypes/situations/build.py --out public/<new dir>
 """
@@ -85,7 +85,7 @@ def situation(page):
 <section class="carry"><div><h2>能带走的</h2>{items(page['take'])}</div>
 <div><h2>带不走的</h2>{items(page['leave'])}</div></section>
 </main>
-<section class="tonight"><div><h2>今晚可以先查一件事</h2><p>{page['tonight']}</p>
+<section class="tonight"><div><h2>{page.get('tonight_title', '今晚可以先查一件事')}</h2><p>{page['tonight']}</p>
 <a href="{page['next'][0]}">{page['next'][1]}</a></div></section>"""
 
 
@@ -97,7 +97,7 @@ def sample(page, p):
 def home():
     ways = "".join(f'<li><a href="{p["slug"]}.html">{p["title"]}</a></li>' for p in PAGES)
     ways += "".join(f"<li><span>{t}</span></li>" for t in HOME["later"])
-    samples = "".join(sample(p, p["people"][0]) for p in PAGES)
+    samples = "".join(sample(p, p["people"][0]) for p in (PAGES[0], PAGES[2]))
     marks = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in HOME["marks"])
     return f"""<header class="open home"><div>
 <div><h1>{'<br>'.join(HOME['title'])}</h1><p>{HOME['lede']}</p>
