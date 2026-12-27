@@ -97,7 +97,8 @@ tbody th{width:9.5em;font-weight:400;color:var(--soft)}
 @media(max-width:760px){
   body{font-size:17px;line-height:1.95}
   h2{font-size:25px}
-  .open>div,.you,.carry,  .open>div{gap:24px;padding-top:20px}
+  .open>div,.you,.carry{grid-template-columns:minmax(0,1fr)}
+  .open>div{gap:24px;padding-top:20px}
   .open:not(.home) img{order:-1}
   .you p{grid-column:1}
   .block{grid-template-columns:minmax(0,1fr)}
