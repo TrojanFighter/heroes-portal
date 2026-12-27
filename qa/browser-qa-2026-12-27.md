@@ -32,3 +32,16 @@ python -B qa/browser_check.py --out public/<新目录>
 正式选稿、线上路由、真实外链、真机触摸、Safari 与 Firefox、读屏软件。样稿都是短文，长篇阅读只用虚构长文看过版式。
 
 截图：[首页 320](screenshots/2026-12-27-home-320.jpg)、[首页 1280](screenshots/2026-12-27-home-1280.jpg)、[文章 375](screenshots/2026-12-27-article-375.jpg)、[表格与列表 320](screenshots/2026-12-27-layout-320.jpg)
+
+## 线上说明页补验
+
+旧站由 Codex 换成说明页，gh-pages 为 877aa20。它的报告在 codex/notice-qa-20261227 分支 469c3ba，缺原始状态码和真实浏览器两项，这里补上。
+
+- 逐个请求清单里的 485 个旧网址：484 个返回 404，正文与 `notice/404.html` 逐字一致；`index.html` 返回 200，正文与 `notice/index.html` 一致。
+- 根路径返回 200。`hero.webp` 返回 200，`assets/` 下抽查的三个旧文件都返回 404。
+- Chromium 在 320 和 1280 宽度各看首页、一个 `book/` 深层旧址、一个 `cases/` 深层旧址，题图都已显示，没有横向溢出，没有失败的请求。
+- 没有查：Safari、Firefox、真机、搜索引擎和网页存档里的旧副本。
+
+## 处境页样张
+
+`prototypes/situations/`，人物、作品和数字全部虚构，不进入正式构建。首页和两页处境页在 320、390、768、1280、1920 宽度检查，没有横向溢出，没有小于 14 像素的字，站内跳转有效。另请一位未参与制作的 AI 读者通读，按意见改过一轮。没有真人读者试读。
